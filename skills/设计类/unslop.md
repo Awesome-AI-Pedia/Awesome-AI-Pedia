@@ -7,7 +7,7 @@
 
 unslop 是一个专门用来「去 AI 味」的 skill。vibecoding 生成的 UI 有一套固定的烂模式——紫色渐变、发光效果、emoji 标签、大写粗体标题、花哨 badge、间距随机——unslop 识别这些「slop 特征」，然后**像设计师做红线审查一样**，一遍一遍地修，直到界面有自己的性格。
 
-它支持 Next.js、React、Vue、Svelte、Tailwind、纯 HTML/CSS，对 dashboard、app、落地页都适用。只有一个链接没有代码？用 Playwright 截图后也能跑。
+它支持 Next.js、React、Vue、Svelte、Tailwind、纯 HTML/CSS，对 dashboard、app、落地页都适用。只有一个链接没有代码？用内置的 `snapshot.mjs`（基于 Playwright）把页面存成本地 HTML 再改；只有截图就先还原成静态 HTML。
 
 ## 二、安装
 
@@ -81,11 +81,11 @@ npx playwright install chromium
 | 2 Color | 一套中性色坡道（带世界色调）+ 一个 accent；surfaces 保持中性，丰富度只出现在「Moments」里；删除所有渐变面、彩色 glow、彩色阴影 |
 | 3 Icons | emoji 图标全换成 lucide 等线图标，统一 16/18px + 1.5stroke，图标颜色跟文字色走 |
 | 4 Copy | 标题说产品做什么，禁感叹号，禁 emoji，删无法核实的数据，mock 数据要真实可信 |
-| 5 Type | 按 Character 选字体，建立层级（通常 3 个字号、2 个字重）；数字用 tabular numerals |
-| 6 Layout | 对齐到列网格，去掉不需要的分割线和 card wrap，sidebar 是最密集的区域重点检查 |
-| 7 Details | 圆角全项目统一（2-3 个值），去掉动态徽标，细化 active/hover/focus 状态 |
-| 8 Visuals | 替换 blob 和 stock 照片为「真实展示产品内容的视觉」；支持调用图像生成工具（fal/Replicate/OpenAI images/Higgsfield），每次生成前先展示 prompt 和估算费用 |
-| 9 Motion | 只给 transform/opacity 加动画（120-240ms），删掉持续 loop 的 pulse 和 spin，遵守 prefers-reduced-motion |
+| 5 Type | 按 Character 选字体，一个主字体 + 最多一个搭配；字重只用 400/500（最多 600），层级靠字号和颜色；一律句首大写，去掉 `NAVIGATION` 这类大写加宽字距标签；数字用 `tabular-nums` 且格式统一 |
+| 6 Layout | 保留板块和顺序；app 保持真实比例（sidebar 240–280，内容最宽 1440–1600）；落地页 hero 最好是一整幅场景图，否则用不对称分栏，避免全部居中堆叠；只留一个主操作 + 最多一个次操作 |
+| 7 Details | 嵌套圆角：内圆角 = 外圆角 − padding（最小 4）；计数改成安静的 mono 文字，快捷键用键帽；图表有主次，每张图只一个 accent；stat 卡只放标签 + 数字 + 对比；active 用表面层级而不是渐变发光；保留可见的 focus ring |
+| 8 Visuals | 替换 blob 和 stock 照片为「真实展示产品内容的视觉」；支持调用图像生成工具（fal/Replicate/OpenAI images/Higgsfield），每次生成前先展示 prompt、模型和尺寸并询问 |
+| 9 Motion | 删掉无意义的循环动效（`animate-pulse`、闪烁、呼吸光、视差）和 `transition-all`、`hover:scale`；只过渡颜色、背景、边框、opacity、transform；统一缓动 `cubic-bezier(0.22, 1, 0.36, 1)`，hover 120–180ms、菜单 160–220ms、进场 300–500ms；加载时最多一次淡入上移 |
 
 ### 4. 审查清单
 修完对照原始 audit 列表逐条验证，未消除的继续修。
@@ -98,7 +98,8 @@ npx playwright install chromium
 skill 内置了 `references/visuals.md`，总结了哪些视觉风格有效、哪些容易翻车：
 
 **有效的风格**
-- 戏剧性单物体（雾中灯塔、空中纸质物件）——适合严肃产品
+- 手绘背景画（日本动画电影式的天空/风景，留出天空放文字）——适合温暖、有希望感的产品
+- 电影感单物体照片（雾中灯塔、空中纸质物件）——适合沉稳、严肃、可信赖的产品
 - 柔和风格化 3D（草地上的拱门）——适合友好/玩乐产品
 - 产品物件渲染（付款卡、手机、包裹，真实材质打光）——适合触及实体世界的产品
 - 光学/物理现象（棱镜分光）——适合技术/数据产品
@@ -115,11 +116,11 @@ skill 内置了 `references/visuals.md`，总结了哪些视觉风格有效、�
 
 skill 内置了完整的 token 参考：
 
-- **中性色坡道**：graphite / warm / ink 三套，每套约 10 档，提供具体 OKLCH 值
-- **字体配对方案**：按 Character 分类（精确类、快速技术类、温暖叙事类等），每行给出「界面主字体 + 搭配字体」建议
-- **间距**：4px grid，常用步长列表，sidebar/card/page 边距建议值
-- **圆角**：2-3 个值，子元素的圆角比容器小（inner radius < outer radius）
-- **阴影**：轻盈中性小阴影，浮层才用更强的；dark theme 用 surface 层级 + hairline 代替阴影
+- **中性色坡道**：graphite / warm / ink 三套，分暗色和亮色，按角色给出 hex 值（最深表面、页面背景、卡片、凸起表面、hairline、三级文字）；app 和 dashboard 一律用 graphite 这类灰色
+- **字体配对**：按 Character 分四类——精确/技术/沉稳（Geist、Inter、IBM Plex Sans）、温暖/友好（Instrument Sans、DM Sans、Figtree）、编辑/文学（Newsreader、Instrument Serif、Fraunces 做标题）、俏皮/大胆（Space Grotesk、Bricolage Grotesque）
+- **间距**：4px grid，步长 4–128，控件内 4–12、组间 12–24、段落间 32–64
+- **圆角**：键帽/标签 4–6、按钮/输入框 8–10、卡片 12–16、面板/窗口 14–20，嵌套时内 = 外 − padding
+- **阴影**：暗色主题用表面层级 + hairline，不用阴影；亮色用很小的中性阴影
 
 ## 七、「有设计感」的标准
 
@@ -141,7 +142,7 @@ skill 内置了完整的 token 参考：
 
 ## 九、安全使用提醒
 
-- 每次 Pass 之间可以检查效果，skill 建议最多截图 3 次；
-- 图像生成**每次都先展示 prompt 和费用估算再询问**，不会静默收费；
+- 单次运行最多渲染截图 3 次，节省时间；
+- 图像生成**每次都先展示 prompt、模型和尺寸再询问**，因为可能产生费用；
 - 只有一个 URL 时，会先把页面存为本地 HTML 副本再操作，产出的是可交给原始团队的代码，skill 会在报告里说明这一点；
 - 只有截图时，先重建为静态 HTML 再操作。
