@@ -8,6 +8,12 @@ title: MCP
 本分类包含以下内容：
 
 <div class="article-list">
+  <div class="article-item">
+    <div class="article-item-title">
+      <a href="/Awesome-AI-Pedia/ai/mcp/knovum mcp">knovum mcp</a>
+    </div>
+  </div>
+
 
   <div class="article-item">
     <div class="article-item-title">
