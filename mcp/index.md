@@ -10,7 +10,7 @@ title: MCP
 <div class="article-list">
   <div class="article-item">
     <div class="article-item-title">
-      <a href="/Awesome-AI-Pedia/ai/mcp/knovum mcp">knovum mcp</a>
+      <a href="/Awesome-AI-Pedia/mcp/knovum-mcp">knovum mcp</a>
     </div>
   </div>
 
