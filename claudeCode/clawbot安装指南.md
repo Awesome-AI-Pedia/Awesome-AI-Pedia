@@ -17,6 +17,8 @@
 
 ---
 
+<a id="简介"></a>
+
 ## 🦞 简介
 
 ClawBot 是一个开源的本地 AI 助手，支持通过消息应用 或 Web UI 与 AI 模型交互。
@@ -29,6 +31,8 @@ ClawBot 是一个开源的本地 AI 助手，支持通过消息应用 或 Web UI
 - 🔧 **可自定义 AI 模型和 API 端点**
 
 ---
+
+<a id="系统要求"></a>
 
 ## 💻 系统要求
 
@@ -43,6 +47,8 @@ ClawBot 是一个开源的本地 AI 助手，支持通过消息应用 或 Web UI
 - **消息平台账号**（Telegram Bot Token、Discord Bot 等）
 
 ---
+
+<a id="安装步骤"></a>
 
 ## 📦 安装步骤
 
@@ -190,6 +196,8 @@ claude setup-token
 ```
 
 
+## 验证和测试
+
 ### 2. 访问 Web UI
 
 打开浏览器访问：
@@ -220,7 +228,11 @@ http://127.0.0.1:18789/?token=你的token
 - 右上角显示 token 使用情况
 
 
+<a id="常见踩坑点"></a>
+
 ## ⚠️ 常见踩坑点
+
+<a id="配置自定义中转站"></a>
 
 ### ❌ 踩坑 1：环境变量配置无效
 
@@ -360,6 +372,8 @@ clawdbot gateway restart
 ---
 
 
+## 常见问题 FAQ
+
 ### Q3: Assistant 不回复消息
 
 **症状：**
@@ -408,6 +422,8 @@ clawdbot onboard
 ```
 
 ---
+
+<a id="常用命令"></a>
 
 ## 🛠️ 常用命令
 
@@ -513,6 +529,8 @@ npm install -g clawdbot@latest
 
 ---
 
+<a id="配置文件位置"></a>
+
 ## 📂 配置文件位置
 
 | 文件 | 路径 | 说明 |
@@ -525,6 +543,8 @@ npm install -g clawdbot@latest
 | LaunchAgent | `~/Library/LaunchAgents/com.clawdbot.gateway.plist` | macOS 自动启动配置 |
 
 ---
+
+<a id="安全建议"></a>
 
 ## 🔒 安全建议
 

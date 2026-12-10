@@ -219,14 +219,14 @@ rm -rf .vitepress/.cache
 
 ## 下一步
 
-- 📖 阅读[目录结构说明](./directory/)
-- 🚀 学习[部署指南](./deployment/)
-- 💡 查看[配置参考](../.vitepress/config.ts)
+- 📖 阅读[目录结构说明](../directory/)
+- 🚀 学习[部署指南](../deployment/)
+- 💡 查看[配置参考](https://github.com/Awesome-AI-Pedia/Awesome-AI-Pedia/blob/master/docs/.vitepress/config.ts)
 
 ## 获取帮助
 
 如果你遇到问题，可以：
 
-1. 查看[常见问题](./deployment/)，寻找解决方案
+1. 查看[常见问题](../deployment/)，寻找解决方案
 2. 提交[Issue](https://github.com/yourusername/awesome-ai-pedia/issues)
 3. 参与[讨论](https://github.com/yourusername/awesome-ai-pedia/discussions)

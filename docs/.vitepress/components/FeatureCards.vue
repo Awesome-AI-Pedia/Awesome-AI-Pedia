@@ -19,7 +19,7 @@
 const features = [
   {
     icon: `<svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg>`, // Library/Book
-    title: '11个AI分类',
+    title: 'AI 知识分类',
     description: '涵盖Claude Code、Cursor、MCP、Prompt、Rules等全方位AI知识',
     link: 'https://github.com/Awesome-AI-Pedia/Awesome-AI-Pedia'
   },

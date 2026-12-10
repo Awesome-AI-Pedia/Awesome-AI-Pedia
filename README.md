@@ -73,7 +73,6 @@
 | [`部署ai/`](./部署ai) | AI 应用部署策略与实践 |
 | [`vibe coding/`](./vibe%20coding) | Vibe Coding 实践 |
 | [`vibe design/`](./vibe%20design) | Vibe Design 实践 |
-| [`全栈/`](./全栈) | 全栈开发相关 |
 | [`Ai面试类/`](./Ai面试类) | AI 相关面试题与经验 |
 | [`其他/`](./其他) | 其他未分类内容 |
 

@@ -4,7 +4,7 @@
 
 ## 📌 开始之前
 
-- 阅读 [README](./README.md) 了解项目定位与结构
+- 阅读 [README](https://github.com/Awesome-AI-Pedia/Awesome-AI-Pedia#readme) 了解项目定位与结构
 - 检查 [Issues](https://github.com/Awesome-AI-Pedia/Awesome-AI-Pedia/issues) 中是否已有相同话题，避免重复工作
 
 ## 🛠️ 本地开发
@@ -12,14 +12,15 @@
 ```bash
 git clone https://github.com/Awesome-AI-Pedia/Awesome-AI-Pedia.git
 cd Awesome-AI-Pedia
-npm install
+npm ci
 npm run dev        # 启动 http://localhost:5173
 ```
 
-提交前请务必运行一次构建，确保不会破坏站点：
+提交前构建站点，并检查产物中的站内链接和锚点。链接检查需要 Python 3。
 
 ```bash
 npm run build
+npm run check:links
 ```
 
 ## ✍️ 提交内容规范
@@ -82,4 +83,4 @@ npm run build
 
 ## 📄 License
 
-提交即视为同意以 [MIT License](./LICENSE) 授权你的贡献。
+提交即视为同意以 [MIT License](https://github.com/Awesome-AI-Pedia/Awesome-AI-Pedia/blob/master/LICENSE) 授权你的贡献。

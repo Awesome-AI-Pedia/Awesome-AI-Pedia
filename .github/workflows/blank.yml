@@ -1,63 +1,68 @@
-# 官方推荐的 VitePress 部署到 GitHub Pages workflow
-# 参考: https://vitepress.dev/guide/deploy#github-pages
-name: Deploy VitePress site to Pages
+name: VitePress checks and Pages deployment
 
 on:
-  # 推送到 master 分支时触发
+  pull_request:
+    branches: [master]
   push:
     branches: [master]
-
-  # 允许在 Actions 页面手动触发
   workflow_dispatch:
 
-# GITHUB_TOKEN 的权限：读代码 + 写 Pages + OIDC
 permissions:
   contents: read
-  pages: write
-  id-token: write
 
-# 只允许一个并发部署，跳过排队中的运行，但不取消进行中的
 concurrency:
-  group: pages
-  cancel-in-progress: false
+  group: ${{ github.event_name == 'pull_request' && format('pages-pr-{0}', github.event.number) || 'pages' }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
   build:
+    name: Build and check links
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout
-        uses: actions/checkout@v4
+      - uses: actions/checkout@v4
         with:
-          fetch-depth: 0 # lastUpdated 需要完整历史
+          fetch-depth: 0
+          persist-credentials: false
 
-      - name: Setup Node
-        uses: actions/setup-node@v4
+      - name: Scan new commits for secrets
+        if: github.event_name == 'pull_request'
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+        # Gitleaks v8.24.3
+        run: |
+          docker run --rm --network=none -v "$GITHUB_WORKSPACE:/repo:ro" \
+            -e GIT_CONFIG_COUNT=1 -e GIT_CONFIG_KEY_0=safe.directory -e GIT_CONFIG_VALUE_0=/repo \
+            ghcr.io/gitleaks/gitleaks@sha256:e1b35e12a8c6fa8901f060459cfb6b2fc4c484d3afbe3b029733a3bbfab07055 \
+            git --redact --log-opts="$BASE_SHA..$HEAD_SHA" /repo
+
+      - uses: actions/setup-node@v4
         with:
-          node-version: 20
+          node-version: 22
           cache: npm
 
-      - name: Setup Pages
-        uses: actions/configure-pages@v4
+      - run: npm ci
+      - run: npm run build
+      - run: npm run check:links
 
-      - name: Install dependencies
-        run: npm ci || npm install
-
-      - name: Build with VitePress
-        run: npm run build
-
-      - name: Upload artifact
+      - name: Upload Pages artifact
+        if: github.event_name != 'pull_request'
         uses: actions/upload-pages-artifact@v3
         with:
           path: docs/.vitepress/dist
 
   deploy:
+    name: Deploy to Pages
+    if: github.event_name != 'pull_request'
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
-    needs: build
-    runs-on: ubuntu-latest
-    name: Deploy
     steps:
-      - name: Deploy to GitHub Pages
-        id: deployment
+      - uses: actions/configure-pages@v4
+      - id: deployment
         uses: actions/deploy-pages@v4

@@ -26,6 +26,7 @@
   "scripts": {
     "dev": "vitepress dev docs",
     "build": "vitepress build docs",
+    "check:links": "python3 scripts/check-links.py",
     "preview": "vitepress preview docs",
     "serve": "vitepress preview docs"
   },

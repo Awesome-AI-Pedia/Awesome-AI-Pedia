@@ -1,15 +1,14 @@
 import { defineConfig } from 'vitepress'
-import type { DefaultTheme } from 'vitepress'
 import fs from 'node:fs'
 import path from 'node:path'
-import { getProjectRoot, generateNav, generateAllSidebars } from './utils/sidebar'
+import { getCategories, generateNav, generateAllSidebars, excludedArticle } from './utils/sidebar'
 
-const projectRoot = getProjectRoot()
+const categories = getCategories()
 
 function writeRedirect(outDir: string, fromPath: string, toPath: string) {
   const targetPath = path.join(outDir, fromPath)
   const relativeTarget = path.posix.relative(path.posix.dirname(fromPath), toPath)
-  const href = relativeTarget || path.posix.basename(toPath)
+  const href = relativeTarget.replace(/(^|\/)index\.html$/, '$1') || './'
 
   fs.mkdirSync(path.dirname(targetPath), { recursive: true })
   fs.writeFileSync(targetPath, `<!doctype html>
@@ -54,6 +53,7 @@ export default defineConfig({
   
   // 🆕 排除不需要的目录和文件
   srcExclude: [
+    'README.md',
     'node_modules/**',
     'scripts/**',
     '.git/**',
@@ -68,25 +68,27 @@ export default defineConfig({
     'package-lock.json',
     '*.sh',
     // 包含大量未闭合的标签示例（Claude 提示词原文），VitePress/Vue 解析会失败
-    'vibe design/claude design/claude design 提示词.md'
+    excludedArticle
   ],
   
   base: '/Awesome-AI-Pedia/',
   lastUpdated: true,
   cleanUrls: false, // 🔧 修复：关闭 cleanUrls 避免 404
-  ignoreDeadLinks: true,
+  ignoreDeadLinks: 'localhostLinks',
   appearance: 'dark', // 默认使用暗黑主题
 
   // 🔧 添加路由重写规则，修复 404 问题
   rewrites: {
-    'README.md': 'index.md'
+    'docs/index.md': 'index.md',
+    'docs/categories/:category.md': ':category/index.md'
   },
 
   themeConfig: {
-    nav: generateNav(projectRoot),
+    categories: categories.map(({ name, text, link }) => ({ name, text, link })),
+    nav: generateNav(categories),
 
     // 🆕 动态生成所有内容目录的侧边栏
-    sidebar: generateAllSidebars(projectRoot),
+    sidebar: generateAllSidebars(categories),
 
     socialLinks: [
       { icon: 'github', link: 'https://github.com/Awesome-AI-Pedia/Awesome-AI-Pedia' }
@@ -123,6 +125,7 @@ export default defineConfig({
 
   // 🔧 添加构建钩子，确保历史错误链接可跳转到正确页面
   buildEnd: async (siteConfig) => {
+    writeRedirect(siteConfig.outDir, 'docs/index.html', 'index.html')
     writeRedirect(
       siteConfig.outDir,
       'Ai面试类/CLAUDE如何维护.html',
